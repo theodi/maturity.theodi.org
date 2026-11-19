@@ -5,15 +5,16 @@ const { isMember } = require('../middleware/hubspot');
 const { loadProject, checkProjectAccess } = require('../middleware/project');
 const Project = require('../models/project');
 const Assessment = require('../models/assessment');
-const OpenAI = require("openai");
+const Anthropic = require('@anthropic-ai/sdk');
 const crypto = require('crypto');
 
-const model = process.env.OPENAI_MODEL || 'gpt-4';
-const responseTokens = parseInt(process.env.OPENAI_RESPONSE_TOKENS, 10) || 500;
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5';
+const responseTokens = parseInt(process.env.ANTHROPIC_RESPONSE_TOKENS, 10) || 500;
 const MAX_WAIT_TIME = 30000; // 30 seconds
 const RETRY_INTERVAL = 3000; // 3 seconds
-const openai = new OpenAI({ apiKey: OPENAI_API_KEY });
+const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+
+const SYSTEM_PROMPT = 'You are a helpful AI assistant that is tasked with turning user answers to a maturity model into human readable summaries of progress and recommendations. Please ensure all responses are in British English spelling. Provide your responses as undeclared HTML.';
 
 // Function to generate a hash from the user's answers
 function generateHash(data) {
@@ -22,15 +23,15 @@ function generateHash(data) {
 }
 
 async function getAIReponse(prompt, tokens = responseTokens) {
-    const completion = await openai.chat.completions.create({
+    const message = await anthropic.messages.create({
+        model,
+        max_tokens: tokens,
+        system: SYSTEM_PROMPT,
         messages: [
-            { role: 'system', content: 'You are a helpful AI assistant that is tasked with turning user answers to a maturity model into human readable summaries of progress and recommendations. Please ensure all responses are in British English spelling. Provide your responses as undeclared HTML.' },
             { role: 'user', content: prompt }
         ],
-        model: model,
-        max_tokens: tokens,
     });
-    return completion.choices[0].message.content;
+    return message.content[0].text;
 }
 
 // Helper function to get AI activity summary
@@ -47,10 +48,10 @@ async function getAIActivitySummary(activity, dimensionName, levelKeys, assessme
     Create a short human-readable paragraph for this section that describes the areas which show maturity (progress so far) before then focusing on areas of improvement both to achieve the next level of maturity as well as overall. This summary will be placed within the correct section of the report so there is no need to mention the sections this review is for in your response. Start with the summary paragraph and DO NOT include a title or heading at the start.
     `;
 
-    // 2. Make the request to OpenAI
+    // 2. Make the request to Anthropic
     const response = await getAIReponse(prompt)
 
-    // 3. Return the summary from OpenAI
+    // 3. Return the summary from Anthropic
     return response;
 }
 

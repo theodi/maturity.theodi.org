@@ -18,6 +18,7 @@
   },
   "homepage": "https://github.com/theodi/maturity.theodi.org",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.10.0",
     "@hubspot/api-client": "^11.1.0",
     "bcrypt": "^5.1.1",
     "cheerio": "^1.0.0",
@@ -37,7 +38,6 @@
     "node-fetch": "^3.3.2",
     "node-html-parser": "^6.1.13",
     "nodemon": "^3.1.0",
-    "openai": "^4.56.2",
     "passport": "^0.6.0",
     "passport-google-oauth": "^2.0.0",
     "passport-local": "^1.0.0",

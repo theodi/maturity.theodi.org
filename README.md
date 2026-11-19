@@ -80,10 +80,12 @@ Before installing the ODI Maturity Assessment Tool, ensure you have the followin
    PORT=3000
    MONGODB_URI=mongodb://localhost:27017/odi_maturity_tool
    SESSION_SECRET=your-secret-key
-   OPENAI_API_KEY=your-openai-api-key
+   ANTHROPIC_API_KEY=your-anthropic-api-key
+   ANTHROPIC_MODEL=claude-sonnet-4-5
+   ANTHROPIC_RESPONSE_TOKENS=500
    ```
 
-   Replace `your-secret-key` and `your-openai-api-key` with your own secure values.
+   Replace `your-secret-key` and `your-anthropic-api-key` with your own secure values.
 
 ## Running the Application
 
