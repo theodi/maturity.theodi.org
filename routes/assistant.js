@@ -170,7 +170,7 @@ router.get('/:id/assistant/getActivitySummary', ensureAuthenticated, checkProjec
                 { 'dim.name': dimensionName },
                 { 'act.title': activityTitle }
             ],
-            new: true
+            returnDocument: 'after'
         };
 
         // 10. Perform the update
@@ -259,7 +259,7 @@ router.get('/:id/assistant/getDimensionSummary', ensureAuthenticated, checkProje
         await Project.findOneAndUpdate(
             { _id: projectId, 'assessmentData.dimensions.name': dimensionName },
             { $set: dimensionUpdate },
-            { new: true }
+            { returnDocument: 'after' }
         );
 
         // 12. Send the dimension summary as the response

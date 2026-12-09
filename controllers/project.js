@@ -115,7 +115,7 @@ async function createProject(projectData, userId) {
 
 async function updateProject(projectId, projectData) {
     try {
-        const updatedProject = await Project.findByIdAndUpdate(projectId, projectData, { new: true });
+        const updatedProject = await Project.findByIdAndUpdate(projectId, projectData, { returnDocument: 'after' });
         if (!updatedProject) throw new Error("Project not found");
         return updatedProject;
     } catch (error) {

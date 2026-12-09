@@ -94,7 +94,7 @@ exports.updateAssessment = async (req, res) => {
     const updatedAssessment = await Assessment.findByIdAndUpdate(
       assessmentID,
       updateData,
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
 
     if (!updatedAssessment) {
